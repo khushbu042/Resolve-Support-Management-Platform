@@ -14,9 +14,12 @@ RUN apt-get update && apt-get install -y \
 # Install uv (faster package manager)
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-# Configure uv
+# Configure uv and expose the project virtualenv on PATH.
+# Compose starts uvicorn and python directly, so they must resolve
+# to /app/.venv/bin rather than the base image.
 ENV UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=copy
+    UV_LINK_MODE=copy \
+    PATH="/app/.venv/bin:$PATH"
 
 # Copy dependency files first for Docker layer caching
 COPY pyproject.toml uv.lock .

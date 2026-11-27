@@ -72,7 +72,7 @@ async def register_user(user: UserRegisterRequest, db: AsyncSession):
         name=user.name,
         email=user.email,
         password=hashed_password,
-        role=UserRole.customer,
+        role=UserRole.agent,
     )
 
     db.add(new_user)
